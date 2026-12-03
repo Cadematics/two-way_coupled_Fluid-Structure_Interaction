@@ -1,0 +1,47 @@
+{
+  "workspace": "/home/momo/Desktop/simo_S76_25/projects_25/portfolio_projects/two-way_coupled_Fluid-Structure_Interaction",
+  "duct": {
+    "L_m": 0.4,
+    "H_m": 0.1,
+    "W_m": 0.1
+  },
+  "blade": {
+    "t_m": 0.0008,
+    "b_m": 0.02,
+    "L_m": 0.065,
+    "x_m": 0.12,
+    "z_center_m": 0.05,
+    "area_m2": 1.6000000000000003e-05,
+    "I_z_m4": 8.533333333333335e-13,
+    "S_z_m3": 2.133333333333334e-09
+  },
+  "fluid_air_20C": {
+    "rho_f_kg_m3": 1.204,
+    "nu_f_m2_s": 1.516e-05,
+    "U_in_m_s": 25.0,
+    "q_inf_Pa": 376.25,
+    "Re_t": 1319.2612137203166,
+    "Re_L": 107189.97361477572
+  },
+  "solid_polymer": {
+    "E_Pa": 2400000000.0,
+    "nu_s": 0.37,
+    "G_Pa": 875912408.759124,
+    "rho_s_kg_m3": 1200.0,
+    "rho_f_over_rho_s": 0.0010033333333333333
+  },
+  "analytical_baseline": {
+    "C_D": 1.3,
+    "w_N_m": 9.7825,
+    "F_drag_N": 0.6358625000000001,
+    "delta_tip_uniform_m": 0.010658187198638917,
+    "delta_tip_uniform_mm": 10.658187198638917,
+    "delta_tip_point_mm": 28.421832529703778,
+    "M_root_Nm": 0.020665531250000004,
+    "sigma_root_Pa": 9686967.7734375,
+    "sigma_root_MPa": 9.6869677734375,
+    "f_nat_1_Hz": 43.25721274853383,
+    "St": 0.15,
+    "f_shed_thickness_Hz": 4687.5
+  }
+}

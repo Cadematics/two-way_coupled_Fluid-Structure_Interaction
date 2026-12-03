@@ -1,0 +1,10 @@
+{
+  "participant_name": "Solid",
+  "precice_config_file_path": "../precice-config.xml",
+  "interface": {
+    "nodes_mesh_name": "Solid-Mesh-Nodes",
+    "node_set_name": "NWET",
+    "read_data_names": ["Force"],
+    "write_data_names": ["Displacement"]
+  }
+}

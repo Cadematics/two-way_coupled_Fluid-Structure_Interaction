@@ -1,0 +1,1991 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2606                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _481094f-20260618 OPENFOAM=2606 version=2606
+Arch   : "LSB;label=32;scalar=64"
+Exec   : pimpleFoam
+Date   : Dec 01 2026
+Time   : 19:14:01
+Host   : momo-Lemur-Pro
+PID    : 23069
+I/O    : uncollated
+Case   : /home/momo/Desktop/simo_S76_25/projects_25/portfolio_projects/two-way_coupled_Fluid-Structure_Interaction/fluid_openfoam
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+memory pool : not available
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+
+--> FOAM Warning : allowSystemOperations : Allowing user-supplied system call operations.
+                   This can be a security risk if running untrusted cases
+                   through e.g. 'coded' on-the-fly-compilation functionality.
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Selecting dynamicFvMesh dynamicMotionSolverFvMesh
+Selecting motion solver: displacementLaplacian
+Applying motion to entire mesh
+Selecting motion diffusion: inverseDistance
+Selecting patchDistMethod meshWave
+
+PIMPLE: no residual control data found. Calculations will employ 2 corrector loops
+
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type laminar
+Selecting laminar stress model Stokes
+No MRF models present
+
+No finite volume options present
+Constructing face velocity Uf
+
+Courant Number mean: 0.068361524 max: 1.25
+Courant Number mean: 0.068361524 max: 1.25
+
+Starting time loop
+
+---[preciceAdapter] Loaded the OpenFOAM-preCICE adapter - v1.4.0.
+---[preciceAdapter] Reading preciceDict...
+preCICE []: This is preCICE version 3.4.1
+preCICE []: Revision info: no-info [git failed to run]
+preCICE []: Build type: Release (without debug log)
+preCICE []: Working directory "/home/momo/Desktop/simo_S76_25/projects_25/portfolio_projects/two-way_coupled_Fluid-Structure_Interaction/fluid_openfoam"
+preCICE []: Configuring preCICE with configuration "../precice-config.xml"
+preCICE []: I am participant "Fluid"
+preCICE []: Setting up primary communication to coupling partner/s
+preCICE []: Primary ranks are connected
+preCICE []: Setting up preliminary secondary communication to coupling partner/s
+preCICE []: Prepare partition for mesh Fluid-Mesh-Faces
+preCICE []: Gather mesh Fluid-Mesh-Faces
+preCICE []: Send global mesh Fluid-Mesh-Faces
+preCICE []: Receive global mesh Solid-Mesh-Nodes
+preCICE []: Setting up secondary communication to coupling partner/s
+preCICE []: Secondary ranks are connected
+preCICE []: Computing "nearest-neighbor" mapping from mesh "Fluid-Mesh-Faces" to mesh "Solid-Mesh-Nodes" in "write" direction.
+preCICE []: Mapping distance min:0.0001269 max:0.0017023 avg: 0.000804718 var: 1.32498e-07 cnt: 1072
+preCICE []: Mapping "Force" for t=0 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes" (skipped zero sample)
+preCICE []: Computing "nearest-neighbor" mapping from mesh "Solid-Mesh-Nodes" to mesh "Fluid-Mesh-Faces" in "read" direction.
+preCICE []: Mapping distance min:0.0001269 max:0.0017023 avg: 0.000804718 var: 1.32498e-07 cnt: 1072
+preCICE []: Mapping "Displacement" for t=0 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces" (skipped zero sample)
+preCICE []: it 1 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+---[preciceAdapter] preCICE was configured and initialized
+--> FOAM Warning : 
+    From void adapterInfo(std::string, std::string)
+    in file Utilities.C at line 18
+    [36mWarning in the preCICE adapter: [0m
+You have enabled 'runTimeModifiable' in the controlDict. The preciceAdapter does not yet fully support this functionality when 'adjustableTimestep' is not enabled. If you modify the 'deltaT' in the controlDict during the simulation, it will not be updated.
+
+---[preciceAdapter] Setting the solver's endTime to infinity to prevent early exits. Only preCICE will control the simulation's endTime. Any functionObject's end() method will be triggered by the adapter. You may disable this behavior in the adapter's configuration.
+forces bladeForces:
+    rho: rhoInf
+    Freestream density (rhoInf) set to 1.204
+    Not including porosity effects
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0, Final residual = 0, No Iterations 0
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0, Final residual = 0, No Iterations 0
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0, Final residual = 0, No Iterations 0
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 7.7592561e-07, No Iterations 10
+time step continuity errors : sum local = 1.261207e-10, global = 2.8738651e-12, cumulative = 2.8738651e-12
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.7621512e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.9473023e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 1.405832e-05, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.030498706, No Iterations 3
+time step continuity errors : sum local = 4.9575082e-06, global = -1.7407218e-06, cumulative = -1.7407189e-06
+GAMG:  Solving for p, Initial residual = 0.21373865, Final residual = 2.6132902e-07, No Iterations 8
+time step continuity errors : sum local = 2.2748789e-10, global = -4.0759835e-11, cumulative = -1.7407597e-06
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.011267267, Final residual = 2.2805796e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0048293735, Final residual = 1.0324753e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0093898073, Final residual = 2.3036633e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.076852499, Final residual = 0.0033603507, No Iterations 2
+time step continuity errors : sum local = 3.8723834e-06, global = 2.4759867e-07, cumulative = -1.493161e-06
+GAMG:  Solving for p, Initial residual = 0.047927585, Final residual = 8.3159112e-07, No Iterations 7
+time step continuity errors : sum local = 9.3967369e-10, global = -1.5560684e-10, cumulative = -1.4933166e-06
+ExecutionTime = 3.82 s  ClockTime = 12 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 2 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.008522261, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0093058114, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0090799647, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 4.4230319e-07, No Iterations 12
+time step continuity errors : sum local = 7.1852182e-11, global = 1.5368968e-11, cumulative = -1.4933012e-06
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 4.0801996e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.9335667e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 6.5761761e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.033391813, No Iterations 3
+time step continuity errors : sum local = 5.4246501e-06, global = -1.2534095e-06, cumulative = -2.7467107e-06
+GAMG:  Solving for p, Initial residual = 0.17713215, Final residual = 3.8481516e-07, No Iterations 9
+time step continuity errors : sum local = 3.67762e-10, global = -4.9171552e-11, cumulative = -2.7467599e-06
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.014127158, Final residual = 8.0276874e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010379804, Final residual = 3.7367025e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010489659, Final residual = 8.4717889e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.08327681, Final residual = 0.0028639691, No Iterations 2
+time step continuity errors : sum local = 3.2970369e-06, global = 1.455981e-07, cumulative = -2.6011618e-06
+GAMG:  Solving for p, Initial residual = 0.042376274, Final residual = 4.8484221e-07, No Iterations 8
+time step continuity errors : sum local = 5.4416572e-10, global = -1.524774e-10, cumulative = -2.6013143e-06
+ExecutionTime = 6.83 s  ClockTime = 15 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 3 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0086177182, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0090068154, No Iterations 9
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0090695782, No Iterations 13
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 5.8974415e-07, No Iterations 10
+time step continuity errors : sum local = 9.5365904e-11, global = 4.9430222e-12, cumulative = -2.6013093e-06
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.7689278e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 3.5877327e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 6.4345712e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.029422589, No Iterations 3
+time step continuity errors : sum local = 4.7579681e-06, global = -1.7777052e-06, cumulative = -4.3790145e-06
+GAMG:  Solving for p, Initial residual = 0.18152629, Final residual = 3.1454585e-07, No Iterations 8
+time step continuity errors : sum local = 2.9034e-10, global = -6.6899033e-11, cumulative = -4.3790814e-06
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013806343, Final residual = 7.1194725e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010016405, Final residual = 3.5676054e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010223992, Final residual = 6.78881e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.080525748, Final residual = 0.0028934888, No Iterations 2
+time step continuity errors : sum local = 3.3188478e-06, global = 1.4587053e-07, cumulative = -4.2332109e-06
+GAMG:  Solving for p, Initial residual = 0.041462735, Final residual = 3.5853648e-07, No Iterations 7
+time step continuity errors : sum local = 4.0078422e-10, global = 9.2492872e-11, cumulative = -4.2331184e-06
+ExecutionTime = 9.57 s  ClockTime = 18 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 4 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.008581394, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0098932851, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.009837194, No Iterations 11
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.8156168e-07, No Iterations 11
+time step continuity errors : sum local = 1.4252323e-10, global = -4.370805e-11, cumulative = -4.2331621e-06
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.617964e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.5779998e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.2029777e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.033426234, No Iterations 3
+time step continuity errors : sum local = 5.4042029e-06, global = -1.3020441e-06, cumulative = -5.5352062e-06
+GAMG:  Solving for p, Initial residual = 0.17563878, Final residual = 4.0916543e-07, No Iterations 9
+time step continuity errors : sum local = 3.8631854e-10, global = -7.9982715e-11, cumulative = -5.5352862e-06
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013882311, Final residual = 6.9194215e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010267713, Final residual = 3.3190336e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010464205, Final residual = 7.4263045e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.080330474, Final residual = 0.00272506, No Iterations 2
+time step continuity errors : sum local = 3.121529e-06, global = 1.5960759e-07, cumulative = -5.3756786e-06
+GAMG:  Solving for p, Initial residual = 0.040951599, Final residual = 8.9152159e-07, No Iterations 7
+time step continuity errors : sum local = 9.9510595e-10, global = 2.8899196e-10, cumulative = -5.3753896e-06
+ExecutionTime = 12.38 s  ClockTime = 21 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 5 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085256963, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0092978317, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0086787377, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.5994308e-07, No Iterations 10
+time step continuity errors : sum local = 1.5515942e-10, global = 4.0625409e-11, cumulative = -5.375349e-06
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.8061955e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 3.9019286e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.9223876e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.030616837, No Iterations 3
+time step continuity errors : sum local = 4.9488515e-06, global = -1.8253771e-06, cumulative = -7.2007261e-06
+GAMG:  Solving for p, Initial residual = 0.18351531, Final residual = 4.307515e-07, No Iterations 8
+time step continuity errors : sum local = 3.8981462e-10, global = -2.710426e-11, cumulative = -7.2007532e-06
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013616164, Final residual = 7.0210859e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010444614, Final residual = 3.503936e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010084015, Final residual = 7.3198463e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.080713935, Final residual = 0.0030333775, No Iterations 2
+time step continuity errors : sum local = 3.4770193e-06, global = 1.4273628e-07, cumulative = -7.0580169e-06
+GAMG:  Solving for p, Initial residual = 0.042564673, Final residual = 4.1755774e-07, No Iterations 7
+time step continuity errors : sum local = 4.6759057e-10, global = 1.1744885e-10, cumulative = -7.0578995e-06
+ExecutionTime = 15.22 s  ClockTime = 25 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 6 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085349803, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0093120954, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0091747035, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.1769037e-07, No Iterations 11
+time step continuity errors : sum local = 1.4833024e-10, global = -5.1499411e-11, cumulative = -7.057951e-06
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.9154929e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.3436155e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 6.9737956e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.032433991, No Iterations 3
+time step continuity errors : sum local = 5.2425822e-06, global = -1.413106e-06, cumulative = -8.471057e-06
+GAMG:  Solving for p, Initial residual = 0.17913279, Final residual = 1.5001361e-07, No Iterations 9
+time step continuity errors : sum local = 1.4039796e-10, global = -1.762313e-11, cumulative = -8.4710747e-06
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013932349, Final residual = 7.365674e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0106161, Final residual = 3.3723299e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010169908, Final residual = 8.1340601e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.081126129, Final residual = 0.0027931974, No Iterations 2
+time step continuity errors : sum local = 3.1932849e-06, global = 1.3042538e-07, cumulative = -8.3406493e-06
+GAMG:  Solving for p, Initial residual = 0.041567159, Final residual = 4.5129148e-07, No Iterations 8
+time step continuity errors : sum local = 5.0313867e-10, global = -1.560788e-10, cumulative = -8.3408054e-06
+ExecutionTime = 18.1 s  ClockTime = 28 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 7 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085366544, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0093761354, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0093635279, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.2986992e-07, No Iterations 10
+time step continuity errors : sum local = 1.3413548e-10, global = 2.8655009e-11, cumulative = -8.3407767e-06
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.6960436e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 5.2781981e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.4528084e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.029569772, No Iterations 3
+time step continuity errors : sum local = 4.7796158e-06, global = -1.6784543e-06, cumulative = -1.0019231e-05
+GAMG:  Solving for p, Initial residual = 0.17673828, Final residual = 9.9237497e-07, No Iterations 7
+time step continuity errors : sum local = 9.24255e-10, global = 8.3929419e-11, cumulative = -1.0019147e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013652622, Final residual = 7.6758397e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010747397, Final residual = 3.740416e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010329766, Final residual = 7.970831e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.081148756, Final residual = 0.0030069506, No Iterations 2
+time step continuity errors : sum local = 3.443189e-06, global = 1.3386714e-07, cumulative = -9.8852799e-06
+GAMG:  Solving for p, Initial residual = 0.041983131, Final residual = 3.9881617e-07, No Iterations 7
+time step continuity errors : sum local = 4.4495032e-10, global = 1.6887222e-10, cumulative = -9.8851111e-06
+ExecutionTime = 20.82 s  ClockTime = 31 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 8 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085361226, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0093972541, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.009245908, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.1769116e-07, No Iterations 11
+time step continuity errors : sum local = 1.4833074e-10, global = -5.1499554e-11, cumulative = -9.8851626e-06
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.7348532e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.5473369e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 6.5714351e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.032297136, No Iterations 3
+time step continuity errors : sum local = 5.2204782e-06, global = -1.4080162e-06, cumulative = -1.1293179e-05
+GAMG:  Solving for p, Initial residual = 0.17765368, Final residual = 9.4486858e-07, No Iterations 8
+time step continuity errors : sum local = 8.7681144e-10, global = 7.6630277e-11, cumulative = -1.1293102e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013751577, Final residual = 6.1525053e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010040048, Final residual = 3.3381925e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010343743, Final residual = 5.9547227e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.080333098, Final residual = 0.0027648923, No Iterations 2
+time step continuity errors : sum local = 3.1604537e-06, global = 1.3382154e-07, cumulative = -1.1159281e-05
+GAMG:  Solving for p, Initial residual = 0.041099583, Final residual = 4.3667405e-07, No Iterations 8
+time step continuity errors : sum local = 4.8699723e-10, global = -1.6005902e-10, cumulative = -1.1159441e-05
+ExecutionTime = 23.67 s  ClockTime = 34 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 9 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085322678, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0092783677, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0097600052, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.2987112e-07, No Iterations 10
+time step continuity errors : sum local = 1.3413449e-10, global = 2.865483e-11, cumulative = -1.1159412e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 4.0454041e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.6836858e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 7.2605513e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.029702372, No Iterations 3
+time step continuity errors : sum local = 4.8010059e-06, global = -1.6836421e-06, cumulative = -1.2843054e-05
+GAMG:  Solving for p, Initial residual = 0.17989109, Final residual = 9.3769585e-07, No Iterations 7
+time step continuity errors : sum local = 8.7599328e-10, global = 8.0176973e-11, cumulative = -1.2842974e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013879369, Final residual = 7.8736684e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010529809, Final residual = 3.8307536e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0105341, Final residual = 8.6600561e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.083489849, Final residual = 0.0030754046, No Iterations 2
+time step continuity errors : sum local = 3.5269536e-06, global = 1.3591069e-07, cumulative = -1.2707063e-05
+GAMG:  Solving for p, Initial residual = 0.043119, Final residual = 4.0486957e-07, No Iterations 7
+time step continuity errors : sum local = 4.5148763e-10, global = 1.6516294e-10, cumulative = -1.2706898e-05
+ExecutionTime = 26.33 s  ClockTime = 37 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 10 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085320869, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0093060913, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0096300962, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.1769327e-07, No Iterations 11
+time step continuity errors : sum local = 1.4833033e-10, global = -5.149932e-11, cumulative = -1.270695e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.7560335e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.0793705e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 6.4816148e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.032447972, No Iterations 3
+time step continuity errors : sum local = 5.2448294e-06, global = -1.4127105e-06, cumulative = -1.411966e-05
+GAMG:  Solving for p, Initial residual = 0.17901594, Final residual = 1.45345e-07, No Iterations 9
+time step continuity errors : sum local = 1.3602082e-10, global = -3.4690526e-11, cumulative = -1.4119695e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.014071434, Final residual = 7.3174258e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010335424, Final residual = 3.4995395e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010182845, Final residual = 7.3705556e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.080513298, Final residual = 0.0027575346, No Iterations 2
+time step continuity errors : sum local = 3.1561838e-06, global = 1.3300285e-07, cumulative = -1.3986692e-05
+GAMG:  Solving for p, Initial residual = 0.042179191, Final residual = 4.2472454e-07, No Iterations 8
+time step continuity errors : sum local = 4.7329951e-10, global = -1.5810565e-10, cumulative = -1.398685e-05
+ExecutionTime = 29.25 s  ClockTime = 40 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 11 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085319568, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0086876403, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0094369927, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.2986826e-07, No Iterations 10
+time step continuity errors : sum local = 1.3413545e-10, global = 2.8654932e-11, cumulative = -1.3986821e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.9146156e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.5737124e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.8510315e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.029615505, No Iterations 3
+time step continuity errors : sum local = 4.7870159e-06, global = -1.6822692e-06, cumulative = -1.566909e-05
+GAMG:  Solving for p, Initial residual = 0.17722407, Final residual = 8.9821428e-07, No Iterations 7
+time step continuity errors : sum local = 8.4026634e-10, global = 4.4903312e-11, cumulative = -1.5669046e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013737749, Final residual = 7.747419e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010433338, Final residual = 3.9557103e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010433084, Final residual = 8.1501648e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.082902725, Final residual = 0.0030325875, No Iterations 2
+time step continuity errors : sum local = 3.4709628e-06, global = 1.3277848e-07, cumulative = -1.5536267e-05
+GAMG:  Solving for p, Initial residual = 0.041902448, Final residual = 3.9191917e-07, No Iterations 7
+time step continuity errors : sum local = 4.3680087e-10, global = 1.6490197e-10, cumulative = -1.5536102e-05
+ExecutionTime = 32 s  ClockTime = 43 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 12 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085325954, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0092329247, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0095004674, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.1769094e-07, No Iterations 11
+time step continuity errors : sum local = 1.4833179e-10, global = -5.14999e-11, cumulative = -1.5536154e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.9036116e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 5.093946e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.7967497e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.032470833, No Iterations 3
+time step continuity errors : sum local = 5.2485905e-06, global = -1.4133006e-06, cumulative = -1.6949454e-05
+GAMG:  Solving for p, Initial residual = 0.17762882, Final residual = 1.5563659e-07, No Iterations 9
+time step continuity errors : sum local = 1.4592499e-10, global = -2.3062482e-11, cumulative = -1.6949477e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.014031509, Final residual = 8.0310745e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010442246, Final residual = 3.1947349e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010139154, Final residual = 7.9170619e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.081451209, Final residual = 0.0027433991, No Iterations 2
+time step continuity errors : sum local = 3.1436608e-06, global = 1.3127173e-07, cumulative = -1.6818206e-05
+GAMG:  Solving for p, Initial residual = 0.041455495, Final residual = 4.3533596e-07, No Iterations 8
+time step continuity errors : sum local = 4.8496649e-10, global = -1.563802e-10, cumulative = -1.6818362e-05
+ExecutionTime = 34.91 s  ClockTime = 47 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 13 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085343943, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0092111953, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0094399549, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.2986809e-07, No Iterations 10
+time step continuity errors : sum local = 1.341358e-10, global = 2.8655001e-11, cumulative = -1.6818333e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.606474e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.3843857e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.9653624e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.029370195, No Iterations 3
+time step continuity errors : sum local = 4.7473805e-06, global = -1.6659615e-06, cumulative = -1.8484295e-05
+GAMG:  Solving for p, Initial residual = 0.1803817, Final residual = 4.605251e-07, No Iterations 8
+time step continuity errors : sum local = 4.2397332e-10, global = -5.6299839e-11, cumulative = -1.8484351e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013564177, Final residual = 6.1838305e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.009715241, Final residual = 2.8364141e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010359817, Final residual = 6.0203689e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.080278297, Final residual = 0.0029420718, No Iterations 2
+time step continuity errors : sum local = 3.3647062e-06, global = 1.3530604e-07, cumulative = -1.8349045e-05
+GAMG:  Solving for p, Initial residual = 0.042463056, Final residual = 3.9452008e-07, No Iterations 7
+time step continuity errors : sum local = 4.4052963e-10, global = 1.6420938e-10, cumulative = -1.8348881e-05
+ExecutionTime = 37.83 s  ClockTime = 50 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 14 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.008540589, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0092672465, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0097511048, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.1769168e-07, No Iterations 11
+time step continuity errors : sum local = 1.4832973e-10, global = -5.1499225e-11, cumulative = -1.8348932e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.8081143e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.8157098e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.8456808e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.032360141, No Iterations 3
+time step continuity errors : sum local = 5.2306237e-06, global = -1.4108548e-06, cumulative = -1.9759787e-05
+GAMG:  Solving for p, Initial residual = 0.17853316, Final residual = 9.6132108e-07, No Iterations 8
+time step continuity errors : sum local = 8.9578521e-10, global = 5.6754543e-11, cumulative = -1.975973e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013967126, Final residual = 6.9994467e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010766095, Final residual = 3.4866266e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010101023, Final residual = 6.5279413e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.080777104, Final residual = 0.0027124454, No Iterations 2
+time step continuity errors : sum local = 3.1005033e-06, global = 1.3152877e-07, cumulative = -1.9628202e-05
+GAMG:  Solving for p, Initial residual = 0.041802517, Final residual = 4.1243585e-07, No Iterations 8
+time step continuity errors : sum local = 4.5923947e-10, global = -1.5480906e-10, cumulative = -1.9628356e-05
+ExecutionTime = 40.59 s  ClockTime = 53 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 15 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085359234, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0094389406, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0096316028, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.2986946e-07, No Iterations 10
+time step continuity errors : sum local = 1.3413555e-10, global = 2.8655002e-11, cumulative = -1.9628328e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.9424863e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.1502834e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.9336538e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.029665085, No Iterations 3
+time step continuity errors : sum local = 4.795027e-06, global = -1.6819223e-06, cumulative = -2.131025e-05
+GAMG:  Solving for p, Initial residual = 0.17834488, Final residual = 8.8082659e-07, No Iterations 7
+time step continuity errors : sum local = 8.2472488e-10, global = 6.9793116e-11, cumulative = -2.131018e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013791183, Final residual = 8.2780864e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010063399, Final residual = 3.6498566e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010443735, Final residual = 8.5439078e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.082845028, Final residual = 0.0029914856, No Iterations 2
+time step continuity errors : sum local = 3.4326596e-06, global = 1.3481231e-07, cumulative = -2.1175368e-05
+GAMG:  Solving for p, Initial residual = 0.042979892, Final residual = 3.9838556e-07, No Iterations 7
+time step continuity errors : sum local = 4.4430931e-10, global = 1.641171e-10, cumulative = -2.1175204e-05
+ExecutionTime = 43.27 s  ClockTime = 56 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 16 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085389782, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0093475048, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0095939933, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.1769084e-07, No Iterations 11
+time step continuity errors : sum local = 1.4833103e-10, global = -5.149967e-11, cumulative = -2.1175255e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.982695e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.4236562e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 6.6376787e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.03240893, No Iterations 3
+time step continuity errors : sum local = 5.2385567e-06, global = -1.413036e-06, cumulative = -2.2588291e-05
+GAMG:  Solving for p, Initial residual = 0.17820552, Final residual = 1.5990318e-07, No Iterations 9
+time step continuity errors : sum local = 1.4979608e-10, global = -1.901167e-11, cumulative = -2.258831e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013856264, Final residual = 7.9092226e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010626524, Final residual = 3.6557755e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010383143, Final residual = 8.6356596e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.08233607, Final residual = 0.0028596357, No Iterations 2
+time step continuity errors : sum local = 3.2757911e-06, global = 1.3578568e-07, cumulative = -2.2452525e-05
+GAMG:  Solving for p, Initial residual = 0.042107817, Final residual = 4.4496722e-07, No Iterations 8
+time step continuity errors : sum local = 4.9629165e-10, global = -1.5946438e-10, cumulative = -2.2452684e-05
+ExecutionTime = 46.13 s  ClockTime = 59 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 17 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085360312, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0093723345, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0095628949, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.599425e-07, No Iterations 10
+time step continuity errors : sum local = 1.5516062e-10, global = 4.0625787e-11, cumulative = -2.2452644e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.8906089e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.1032442e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 6.8334604e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.030694232, No Iterations 3
+time step continuity errors : sum local = 4.9614035e-06, global = -1.8272272e-06, cumulative = -2.4279871e-05
+GAMG:  Solving for p, Initial residual = 0.18207119, Final residual = 3.0660821e-07, No Iterations 8
+time step continuity errors : sum local = 2.7756224e-10, global = -5.8357441e-11, cumulative = -2.4279929e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.01370708, Final residual = 7.3320365e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0098830305, Final residual = 2.9716241e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0098329482, Final residual = 7.107066e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.079130845, Final residual = 0.0028923182, No Iterations 2
+time step continuity errors : sum local = 3.312234e-06, global = 1.3844861e-07, cumulative = -2.4141481e-05
+GAMG:  Solving for p, Initial residual = 0.041779432, Final residual = 3.8218602e-07, No Iterations 7
+time step continuity errors : sum local = 4.2742907e-10, global = 1.0213999e-10, cumulative = -2.4141378e-05
+ExecutionTime = 48.85 s  ClockTime = 63 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 18 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085357091, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0092836554, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.009607879, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.1769201e-07, No Iterations 11
+time step continuity errors : sum local = 1.4833057e-10, global = -5.1499469e-11, cumulative = -2.414143e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.8645275e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.3020853e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.9543243e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.032385703, No Iterations 3
+time step continuity errors : sum local = 5.234781e-06, global = -1.4120097e-06, cumulative = -2.555344e-05
+GAMG:  Solving for p, Initial residual = 0.1792718, Final residual = 9.7816667e-07, No Iterations 8
+time step continuity errors : sum local = 9.1241423e-10, global = 6.1741801e-11, cumulative = -2.5553378e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013882381, Final residual = 6.9110384e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.01047026, Final residual = 3.8157516e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010145224, Final residual = 6.5856379e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.080552138, Final residual = 0.0027972739, No Iterations 2
+time step continuity errors : sum local = 3.2039536e-06, global = 1.3757402e-07, cumulative = -2.5415804e-05
+GAMG:  Solving for p, Initial residual = 0.041953221, Final residual = 4.3696055e-07, No Iterations 8
+time step continuity errors : sum local = 4.8764391e-10, global = -1.6400544e-10, cumulative = -2.5415968e-05
+ExecutionTime = 51.68 s  ClockTime = 66 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 19 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085273206, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0093848612, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0095873435, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.2987221e-07, No Iterations 10
+time step continuity errors : sum local = 1.3413635e-10, global = 2.8655291e-11, cumulative = -2.5415939e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.8248898e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 3.9609328e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 6.335931e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.029573633, No Iterations 3
+time step continuity errors : sum local = 4.7802584e-06, global = -1.6768025e-06, cumulative = -2.7092742e-05
+GAMG:  Solving for p, Initial residual = 0.17681759, Final residual = 2.3478863e-07, No Iterations 8
+time step continuity errors : sum local = 2.1787355e-10, global = -8.8125101e-11, cumulative = -2.709283e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013608446, Final residual = 7.077331e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0099960466, Final residual = 3.6600674e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010099898, Final residual = 7.4807091e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.079306047, Final residual = 0.002879191, No Iterations 2
+time step continuity errors : sum local = 3.2884163e-06, global = 1.2572101e-07, cumulative = -2.6967109e-05
+GAMG:  Solving for p, Initial residual = 0.041293167, Final residual = 3.748736e-07, No Iterations 7
+time step continuity errors : sum local = 4.1722039e-10, global = 1.5778139e-10, cumulative = -2.6966951e-05
+ExecutionTime = 54.68 s  ClockTime = 69 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 20 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085327544, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.009288592, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0096017443, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.1769136e-07, No Iterations 11
+time step continuity errors : sum local = 1.4833035e-10, global = -5.1499397e-11, cumulative = -2.6967003e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.7992163e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.4645846e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.7412986e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.032347286, No Iterations 3
+time step continuity errors : sum local = 5.2285676e-06, global = -1.4104276e-06, cumulative = -2.837743e-05
+GAMG:  Solving for p, Initial residual = 0.17945303, Final residual = 9.7886662e-07, No Iterations 8
+time step continuity errors : sum local = 9.1116328e-10, global = 9.3714526e-11, cumulative = -2.8377336e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013988564, Final residual = 7.0615023e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010361731, Final residual = 3.65855e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010337358, Final residual = 7.1199393e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.081326268, Final residual = 0.0027937103, No Iterations 2
+time step continuity errors : sum local = 3.2037516e-06, global = 1.3728319e-07, cumulative = -2.8240053e-05
+GAMG:  Solving for p, Initial residual = 0.041835165, Final residual = 4.3786853e-07, No Iterations 8
+time step continuity errors : sum local = 4.8925772e-10, global = -1.5856636e-10, cumulative = -2.8240212e-05
+ExecutionTime = 57.79 s  ClockTime = 73 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 21 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085332207, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.009419008, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0097703045, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.2987104e-07, No Iterations 10
+time step continuity errors : sum local = 1.3413521e-10, global = 2.8654994e-11, cumulative = -2.8240183e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.6681475e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.6831571e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.6085581e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.029514424, No Iterations 3
+time step continuity errors : sum local = 4.7706548e-06, global = -1.6749145e-06, cumulative = -2.9915098e-05
+GAMG:  Solving for p, Initial residual = 0.17916124, Final residual = 2.2577261e-07, No Iterations 8
+time step continuity errors : sum local = 2.1006456e-10, global = -9.2283656e-11, cumulative = -2.991519e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013821702, Final residual = 6.7211142e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010508402, Final residual = 3.1595215e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010448386, Final residual = 6.8233079e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.081717473, Final residual = 0.0029419073, No Iterations 2
+time step continuity errors : sum local = 3.3560832e-06, global = 1.241297e-07, cumulative = -2.979106e-05
+GAMG:  Solving for p, Initial residual = 0.041486463, Final residual = 3.8283873e-07, No Iterations 7
+time step continuity errors : sum local = 4.2579462e-10, global = 1.5850043e-10, cumulative = -2.9790902e-05
+ExecutionTime = 60.75 s  ClockTime = 76 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 22 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085301435, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0094484367, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0093040127, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.1769277e-07, No Iterations 11
+time step continuity errors : sum local = 1.4833083e-10, global = -5.149949e-11, cumulative = -2.9790953e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.9908962e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 5.1902862e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 6.3339676e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.032327731, No Iterations 3
+time step continuity errors : sum local = 5.2254157e-06, global = -1.4098134e-06, cumulative = -3.1200767e-05
+GAMG:  Solving for p, Initial residual = 0.17872534, Final residual = 9.4550114e-07, No Iterations 8
+time step continuity errors : sum local = 8.8177985e-10, global = 4.0318967e-11, cumulative = -3.1200726e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.014035349, Final residual = 7.2786961e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010121973, Final residual = 3.1322534e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010020002, Final residual = 7.572177e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.080226991, Final residual = 0.0027693179, No Iterations 2
+time step continuity errors : sum local = 3.1665663e-06, global = 1.3410376e-07, cumulative = -3.1066623e-05
+GAMG:  Solving for p, Initial residual = 0.042303823, Final residual = 4.3161446e-07, No Iterations 8
+time step continuity errors : sum local = 4.8093942e-10, global = -1.5651144e-10, cumulative = -3.1066779e-05
+ExecutionTime = 63.66 s  ClockTime = 79 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 23 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085364402, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.0093140094, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0096216856, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.2986882e-07, No Iterations 10
+time step continuity errors : sum local = 1.3413488e-10, global = 2.8654826e-11, cumulative = -3.106675e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.9153191e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.6932551e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 5.7251255e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.029579423, No Iterations 3
+time step continuity errors : sum local = 4.781161e-06, global = -1.6771826e-06, cumulative = -3.2743933e-05
+GAMG:  Solving for p, Initial residual = 0.18016172, Final residual = 2.4778767e-07, No Iterations 8
+time step continuity errors : sum local = 2.3111395e-10, global = -9.2989246e-11, cumulative = -3.2744026e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013685992, Final residual = 7.5645014e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010283468, Final residual = 3.4553344e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010274037, Final residual = 7.5382462e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.081190948, Final residual = 0.0029621266, No Iterations 2
+time step continuity errors : sum local = 3.3962407e-06, global = 1.3933141e-07, cumulative = -3.2604695e-05
+GAMG:  Solving for p, Initial residual = 0.04271651, Final residual = 4.007498e-07, No Iterations 7
+time step continuity errors : sum local = 4.4704662e-10, global = 1.6793276e-10, cumulative = -3.2604527e-05
+ExecutionTime = 66.67 s  ClockTime = 83 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 24 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085349164, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.009525537, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0092831509, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 9.1769052e-07, No Iterations 11
+time step continuity errors : sum local = 1.483307e-10, global = -5.1499565e-11, cumulative = -3.2604578e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.8664535e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.7169345e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 6.3929329e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.032468551, No Iterations 3
+time step continuity errors : sum local = 5.2481836e-06, global = -1.4135269e-06, cumulative = -3.4018105e-05
+GAMG:  Solving for p, Initial residual = 0.1794829, Final residual = 1.7106107e-07, No Iterations 9
+time step continuity errors : sum local = 1.6095469e-10, global = -1.6574762e-11, cumulative = -3.4018122e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013872037, Final residual = 7.8100326e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.010518889, Final residual = 3.4224181e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010188253, Final residual = 8.3803707e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.081839208, Final residual = 0.0028497161, No Iterations 2
+time step continuity errors : sum local = 3.2688181e-06, global = 1.3906262e-07, cumulative = -3.3879059e-05
+GAMG:  Solving for p, Initial residual = 0.042559367, Final residual = 4.4710391e-07, No Iterations 8
+time step continuity errors : sum local = 4.9900978e-10, global = -1.629459e-10, cumulative = -3.3879222e-05
+ExecutionTime = 69.65 s  ClockTime = 86 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 25 (min: 1, max: 25), time-window 1, t 0 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (0.00091683621 4.5528021e-21 0)
+        Pressure : (0 0 0)
+        Viscous  : (0.00091683621 4.5528021e-21 0)
+    Sum of moments
+        Total    : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+        Pressure : (0 0 0)
+        Viscous  : (8.2718061e-24 -6.2979464e-21 -3.0006821e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.068361524 max: 1.25
+Time = 1e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 1, Final residual = 0.0085407327, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 1, Final residual = 0.009256761, No Iterations 7
+DICPCG:  Solving for cellDisplacementz, Initial residual = 1, Final residual = 0.0096060926, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.2986604e-07, No Iterations 10
+time step continuity errors : sum local = 1.3413532e-10, global = 2.8654823e-11, cumulative = -3.3879193e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 1, Final residual = 3.9295866e-05, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 1, Final residual = 4.0102706e-06, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 1, Final residual = 6.6204158e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.029524324, No Iterations 3
+time step continuity errors : sum local = 4.7722873e-06, global = -1.6726534e-06, cumulative = -3.5551847e-05
+GAMG:  Solving for p, Initial residual = 0.17817662, Final residual = 3.1704487e-07, No Iterations 8
+time step continuity errors : sum local = 2.9369173e-10, global = -8.2204721e-11, cumulative = -3.5551929e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.013557407, Final residual = 8.0150435e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0098413376, Final residual = 3.0427621e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010146176, Final residual = 8.0275358e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.080943361, Final residual = 0.0029370789, No Iterations 2
+time step continuity errors : sum local = 3.3675589e-06, global = 1.3489482e-07, cumulative = -3.5417034e-05
+GAMG:  Solving for p, Initial residual = 0.042552503, Final residual = 3.9649671e-07, No Iterations 7
+time step continuity errors : sum local = 4.4262507e-10, global = 1.653732e-10, cumulative = -3.5416869e-05
+ExecutionTime = 72.54 s  ClockTime = 89 s
+
+preCICE []: Mapping "Force" for t=1e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Time window completed
+preCICE []: Mapping "Displacement" for t=1e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 1 (min: 1, max: 25), time-window 2, t 1e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (58.417542 -0.040641101 0.019390405)
+        Pressure : (58.416763 -0.040648267 0.019390358)
+        Viscous  : (0.00077922926 7.1664755e-06 4.6096038e-08)
+    Sum of moments
+        Total    : (0.0004108058 0.00063730571 -1.7859848)
+        Pressure : (0.00041079709 0.00063735749 -1.7859591)
+        Viscous  : (8.7150936e-09 -5.1774808e-08 -2.569326e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070170238 max: 3.0369967
+Time = 2e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.0046877, Final residual = 4.5976879e-05, No Iterations 24
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.0069067375, Final residual = 6.8325469e-05, No Iterations 24
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.0085835458, Final residual = 7.7512221e-05, No Iterations 22
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 7.3974862e-07, No Iterations 11
+time step continuity errors : sum local = 6.7581493e-13, global = -4.537683e-13, cumulative = -3.5416869e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.30191955, Final residual = 3.6756424e-07, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.32318066, Final residual = 1.4605621e-07, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.3326891, Final residual = 1.1050403e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.21337741, Final residual = 0.004912941, No Iterations 3
+time step continuity errors : sum local = 4.7504063e-06, global = 1.5712422e-06, cumulative = -3.3845627e-05
+GAMG:  Solving for p, Initial residual = 0.35735877, Final residual = 5.2786721e-07, No Iterations 9
+time step continuity errors : sum local = 2.0503215e-10, global = 1.0914188e-10, cumulative = -3.3845518e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0080117895, Final residual = 2.2403548e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0055269507, Final residual = 2.6405891e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0043437285, Final residual = 3.7052086e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.30922459, Final residual = 0.0028970921, No Iterations 2
+time step continuity errors : sum local = 4.8157056e-07, global = -1.4608159e-08, cumulative = -3.3860126e-05
+GAMG:  Solving for p, Initial residual = 0.15315016, Final residual = 5.5874539e-07, No Iterations 8
+time step continuity errors : sum local = 7.4364491e-11, global = 2.7940823e-11, cumulative = -3.3860098e-05
+ExecutionTime = 75.59 s  ClockTime = 93 s
+
+preCICE []: Mapping "Force" for t=2e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=2e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 2 (min: 1, max: 25), time-window 2, t 1e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (58.417542 -0.040641101 0.019390405)
+        Pressure : (58.416763 -0.040648267 0.019390358)
+        Viscous  : (0.00077922926 7.1664755e-06 4.6096038e-08)
+    Sum of moments
+        Total    : (0.0004108058 0.00063730571 -1.7859848)
+        Pressure : (0.00041079709 0.00063735749 -1.7859591)
+        Viscous  : (8.7150936e-09 -5.1774808e-08 -2.569326e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070170238 max: 3.0369967
+Time = 2e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.53711132, Final residual = 0.0045882761, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.49888435, Final residual = 0.0044056235, No Iterations 6
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.3905379, Final residual = 0.003868396, No Iterations 10
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 1.4123076e-07, No Iterations 11
+time step continuity errors : sum local = 2.0670615e-13, global = 1.0731165e-13, cumulative = -3.3860098e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.30195795, Final residual = 3.5300159e-07, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.32317991, Final residual = 1.396499e-07, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.3326985, Final residual = 1.0541985e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.21593569, Final residual = 0.0048584701, No Iterations 3
+time step continuity errors : sum local = 4.686789e-06, global = 1.6702521e-06, cumulative = -3.2189846e-05
+GAMG:  Solving for p, Initial residual = 0.37663337, Final residual = 6.1454906e-07, No Iterations 8
+time step continuity errors : sum local = 2.2879123e-10, global = 9.7951533e-11, cumulative = -3.2189748e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0081383404, Final residual = 2.1834139e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0055944605, Final residual = 2.6190234e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0043883733, Final residual = 3.7389535e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.30543701, Final residual = 0.0033181503, No Iterations 2
+time step continuity errors : sum local = 5.5937586e-07, global = -7.0688579e-09, cumulative = -3.2196817e-05
+GAMG:  Solving for p, Initial residual = 0.15135167, Final residual = 4.0270692e-07, No Iterations 8
+time step continuity errors : sum local = 5.4681426e-11, global = -3.4239558e-12, cumulative = -3.219682e-05
+ExecutionTime = 78.56 s  ClockTime = 96 s
+
+preCICE []: Mapping "Force" for t=2e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=2e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 3 (min: 1, max: 25), time-window 2, t 1e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (58.417542 -0.040641101 0.019390405)
+        Pressure : (58.416763 -0.040648267 0.019390358)
+        Viscous  : (0.00077922926 7.1664755e-06 4.6096038e-08)
+    Sum of moments
+        Total    : (0.0004108058 0.00063730571 -1.7859848)
+        Pressure : (0.00041079709 0.00063735749 -1.7859591)
+        Viscous  : (8.7150936e-09 -5.1774808e-08 -2.569326e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070170238 max: 3.0369967
+Time = 2e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.53107506, Final residual = 0.004505077, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.49012956, Final residual = 0.0045454184, No Iterations 6
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.37130553, Final residual = 0.0032664192, No Iterations 7
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 4.5633232e-07, No Iterations 12
+time step continuity errors : sum local = 6.433965e-13, global = -2.8000667e-13, cumulative = -3.219682e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.3019569, Final residual = 3.5351316e-07, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.32318006, Final residual = 1.3987332e-07, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.33269826, Final residual = 1.0559987e-06, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.21588265, Final residual = 0.0052666624, No Iterations 3
+time step continuity errors : sum local = 5.0808026e-06, global = 1.3831457e-06, cumulative = -3.0813675e-05
+GAMG:  Solving for p, Initial residual = 0.3858855, Final residual = 8.1437081e-07, No Iterations 9
+time step continuity errors : sum local = 2.9743884e-10, global = 7.1463777e-11, cumulative = -3.0813603e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0081504137, Final residual = 2.1837521e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0056170321, Final residual = 2.6247221e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0044000051, Final residual = 3.7383455e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.30792044, Final residual = 0.0028690482, No Iterations 2
+time step continuity errors : sum local = 4.8280839e-07, global = -1.3012752e-08, cumulative = -3.0826616e-05
+GAMG:  Solving for p, Initial residual = 0.15270775, Final residual = 5.9503063e-07, No Iterations 8
+time step continuity errors : sum local = 7.9890072e-11, global = 3.3410548e-11, cumulative = -3.0826583e-05
+ExecutionTime = 81.56 s  ClockTime = 99 s
+
+preCICE []: Mapping "Force" for t=2e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Time window completed
+preCICE []: Mapping "Displacement" for t=2e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 1 (min: 1, max: 25), time-window 3, t 2e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (2.1406688 0.011830627 -0.00040231681)
+        Pressure : (2.139927 0.011821832 -0.0004031915)
+        Viscous  : (0.00074176101 8.7947022e-06 8.746918e-07)
+    Sum of moments
+        Total    : (1.5665047e-05 4.5743725e-05 -0.065648302)
+        Pressure : (1.5638818e-05 4.5770359e-05 -0.065623657)
+        Viscous  : (2.6228629e-08 -2.6634215e-08 -2.4645173e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070107289 max: 2.9402784
+Time = 3e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.0027301626, Final residual = 2.6995036e-05, No Iterations 24
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.0030694834, Final residual = 2.7941948e-05, No Iterations 23
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.0025352546, Final residual = 2.3365679e-05, No Iterations 25
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 5.7825667e-07, No Iterations 10
+time step continuity errors : sum local = 1.325586e-12, global = 2.2772025e-13, cumulative = -3.0826582e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.017344657, Final residual = 4.8157083e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0094812649, Final residual = 1.3782131e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.012447612, Final residual = 4.1800719e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.23343834, Final residual = 0.0073359034, No Iterations 2
+time step continuity errors : sum local = 8.1518709e-07, global = -1.6506788e-08, cumulative = -3.0843089e-05
+GAMG:  Solving for p, Initial residual = 0.050995538, Final residual = 4.3340039e-07, No Iterations 8
+time step continuity errors : sum local = 4.193216e-11, global = -2.0343702e-11, cumulative = -3.084311e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00045413719, Final residual = 2.8815604e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00048577297, Final residual = 4.1266768e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00086538883, Final residual = 1.2714684e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.037204789, Final residual = 0.0009659923, No Iterations 1
+time step continuity errors : sum local = 9.8712036e-08, global = 9.032255e-10, cumulative = -3.0842206e-05
+GAMG:  Solving for p, Initial residual = 0.012778096, Final residual = 8.6169658e-07, No Iterations 5
+time step continuity errors : sum local = 8.776698e-11, global = 3.6862067e-11, cumulative = -3.0842169e-05
+ExecutionTime = 84.55 s  ClockTime = 103 s
+
+preCICE []: Mapping "Force" for t=3.0000000000000004e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=3.0000000000000004e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 2 (min: 1, max: 25), time-window 3, t 2e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (2.1406688 0.011830627 -0.00040231681)
+        Pressure : (2.139927 0.011821832 -0.0004031915)
+        Viscous  : (0.00074176101 8.7947022e-06 8.746918e-07)
+    Sum of moments
+        Total    : (1.5665047e-05 4.5743725e-05 -0.065648302)
+        Pressure : (1.5638818e-05 4.5770359e-05 -0.065623657)
+        Viscous  : (2.6228629e-08 -2.6634215e-08 -2.4645173e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070107289 max: 2.9402784
+Time = 3e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.2875085, Final residual = 0.0024660438, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.2610287, Final residual = 0.0025562495, No Iterations 9
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.25462641, Final residual = 0.002222443, No Iterations 10
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 7.4429018e-07, No Iterations 11
+time step continuity errors : sum local = 5.0640414e-13, global = 2.1453432e-13, cumulative = -3.0842169e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.017246359, Final residual = 4.4615054e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0094440709, Final residual = 1.3095212e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.012356115, Final residual = 3.994746e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.25487084, Final residual = 0.0097877258, No Iterations 1
+time step continuity errors : sum local = 1.058899e-06, global = 7.7015373e-10, cumulative = -3.0841399e-05
+GAMG:  Solving for p, Initial residual = 0.057957975, Final residual = 5.5300479e-07, No Iterations 9
+time step continuity errors : sum local = 5.0327577e-11, global = 7.7872232e-12, cumulative = -3.0841391e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00043624703, Final residual = 3.1442014e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00049570469, Final residual = 4.4132432e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00084164732, Final residual = 9.8137119e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.047275894, Final residual = 0.001538898, No Iterations 1
+time step continuity errors : sum local = 1.2940557e-07, global = 1.3692692e-10, cumulative = -3.0841254e-05
+GAMG:  Solving for p, Initial residual = 0.015862268, Final residual = 7.676716e-07, No Iterations 5
+time step continuity errors : sum local = 6.4688852e-11, global = 1.2013194e-11, cumulative = -3.0841242e-05
+ExecutionTime = 87.54 s  ClockTime = 106 s
+
+preCICE []: Mapping "Force" for t=3.0000000000000004e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=3.0000000000000004e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 3 (min: 1, max: 25), time-window 3, t 2e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (2.1406688 0.011830627 -0.00040231681)
+        Pressure : (2.139927 0.011821832 -0.0004031915)
+        Viscous  : (0.00074176101 8.7947022e-06 8.746918e-07)
+    Sum of moments
+        Total    : (1.5665047e-05 4.5743725e-05 -0.065648302)
+        Pressure : (1.5638818e-05 4.5770359e-05 -0.065623657)
+        Viscous  : (2.6228629e-08 -2.6634215e-08 -2.4645173e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070107289 max: 2.9402784
+Time = 3e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.28750748, Final residual = 0.0024626724, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.26008506, Final residual = 0.0022129693, No Iterations 10
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.25465093, Final residual = 0.0024213792, No Iterations 9
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 7.100772e-07, No Iterations 10
+time step continuity errors : sum local = 4.8278673e-13, global = 4.9629804e-15, cumulative = -3.0841242e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.017246376, Final residual = 4.4620979e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0094438398, Final residual = 1.3094542e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.012356146, Final residual = 3.9950323e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.25487199, Final residual = 0.0098687313, No Iterations 1
+time step continuity errors : sum local = 1.0676517e-06, global = 2.6817078e-09, cumulative = -3.0838561e-05
+GAMG:  Solving for p, Initial residual = 0.058600293, Final residual = 2.4122063e-07, No Iterations 8
+time step continuity errors : sum local = 2.1993026e-11, global = -1.1678096e-11, cumulative = -3.0838572e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00044848767, Final residual = 3.1462483e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00049706889, Final residual = 4.4248024e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00084219865, Final residual = 9.8193195e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.048469823, Final residual = 0.0015035577, No Iterations 1
+time step continuity errors : sum local = 1.2625103e-07, global = 2.8324566e-10, cumulative = -3.0838289e-05
+GAMG:  Solving for p, Initial residual = 0.016339991, Final residual = 3.2539172e-07, No Iterations 6
+time step continuity errors : sum local = 2.7394013e-11, global = -3.4885079e-12, cumulative = -3.0838293e-05
+ExecutionTime = 90.37 s  ClockTime = 109 s
+
+preCICE []: Mapping "Force" for t=3.0000000000000004e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Time window completed
+preCICE []: Mapping "Displacement" for t=3.0000000000000004e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 1 (min: 1, max: 25), time-window 4, t 3.0000000000000004e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4950312 0.011657469 0.0011782498)
+        Pressure : (1.4943088 0.011647809 0.0011774382)
+        Viscous  : (0.00072239709 9.6598734e-06 8.1155709e-07)
+    Sum of moments
+        Total    : (4.584849e-05 -1.5884119e-05 -0.046045112)
+        Pressure : (4.5821764e-05 -1.5870816e-05 -0.046021024)
+        Viscous  : (2.6725828e-08 -1.3302882e-08 -2.4088276e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070088843 max: 2.8460821
+Time = 4e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.00182725, Final residual = 1.2167749e-05, No Iterations 26
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.0020423063, Final residual = 2.0133071e-05, No Iterations 24
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.0030314987, Final residual = 2.8072312e-05, No Iterations 22
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 4.1299357e-07, No Iterations 11
+time step continuity errors : sum local = 1.1954021e-12, global = -9.0942823e-13, cumulative = -3.0838293e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.011474984, Final residual = 3.7148565e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0057588895, Final residual = 1.1008118e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0093176698, Final residual = 2.6142042e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.089661458, Final residual = 0.0012774437, No Iterations 3
+time step continuity errors : sum local = 1.0745086e-07, global = -3.5165969e-08, cumulative = -3.0873459e-05
+GAMG:  Solving for p, Initial residual = 0.040056303, Final residual = 3.7506842e-07, No Iterations 7
+time step continuity errors : sum local = 3.6484051e-11, global = -2.1191111e-12, cumulative = -3.0873462e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00048900967, Final residual = 2.8066979e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00039193823, Final residual = 5.1832682e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00089829438, Final residual = 1.459945e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.037207713, Final residual = 0.00089782977, No Iterations 1
+time step continuity errors : sum local = 9.1307828e-08, global = 9.2935263e-10, cumulative = -3.0872532e-05
+GAMG:  Solving for p, Initial residual = 0.0137934, Final residual = 3.1081196e-07, No Iterations 6
+time step continuity errors : sum local = 3.1362009e-11, global = -1.5826934e-11, cumulative = -3.0872548e-05
+ExecutionTime = 93.03 s  ClockTime = 112 s
+
+preCICE []: Mapping "Force" for t=4e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=4e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 2 (min: 1, max: 25), time-window 4, t 3.0000000000000004e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4950312 0.011657469 0.0011782498)
+        Pressure : (1.4943088 0.011647809 0.0011774382)
+        Viscous  : (0.00072239709 9.6598734e-06 8.1155709e-07)
+    Sum of moments
+        Total    : (4.584849e-05 -1.5884119e-05 -0.046045112)
+        Pressure : (4.5821764e-05 -1.5870816e-05 -0.046021024)
+        Viscous  : (2.6725828e-08 -1.3302882e-08 -2.4088276e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070088843 max: 2.8460821
+Time = 4e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.16946059, Final residual = 0.0014602907, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.28504254, Final residual = 0.0027748144, No Iterations 11
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.45077492, Final residual = 0.0041730734, No Iterations 10
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 4.4233952e-07, No Iterations 9
+time step continuity errors : sum local = 1.756754e-13, global = -1.879597e-14, cumulative = -3.0872548e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.011370053, Final residual = 3.4623175e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.005716539, Final residual = 1.0493674e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0092037339, Final residual = 2.5060257e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.089862468, Final residual = 0.00229716, No Iterations 2
+time step continuity errors : sum local = 1.8673154e-07, global = -7.2404945e-09, cumulative = -3.0879789e-05
+GAMG:  Solving for p, Initial residual = 0.021009887, Final residual = 3.5338193e-07, No Iterations 7
+time step continuity errors : sum local = 2.7786392e-11, global = -3.658085e-12, cumulative = -3.0879792e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00036325504, Final residual = 2.8987383e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00034022437, Final residual = 4.8098909e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00081622304, Final residual = 9.744626e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.036810194, Final residual = 0.00083651867, No Iterations 1
+time step continuity errors : sum local = 6.9255376e-08, global = 1.0057082e-10, cumulative = -3.0879692e-05
+GAMG:  Solving for p, Initial residual = 0.010164384, Final residual = 7.0700423e-07, No Iterations 5
+time step continuity errors : sum local = 5.8301147e-11, global = -8.6018751e-12, cumulative = -3.08797e-05
+ExecutionTime = 95.68 s  ClockTime = 115 s
+
+preCICE []: Mapping "Force" for t=4e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=4e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 3 (min: 1, max: 25), time-window 4, t 3.0000000000000004e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4950312 0.011657469 0.0011782498)
+        Pressure : (1.4943088 0.011647809 0.0011774382)
+        Viscous  : (0.00072239709 9.6598734e-06 8.1155709e-07)
+    Sum of moments
+        Total    : (4.584849e-05 -1.5884119e-05 -0.046045112)
+        Pressure : (4.5821764e-05 -1.5870816e-05 -0.046021024)
+        Viscous  : (2.6725828e-08 -1.3302882e-08 -2.4088276e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070088843 max: 2.8460821
+Time = 4e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.16942637, Final residual = 0.0014592478, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.28530797, Final residual = 0.0027870501, No Iterations 11
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.4507839, Final residual = 0.0044538557, No Iterations 10
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.5493119e-07, No Iterations 10
+time step continuity errors : sum local = 3.3954226e-13, global = 1.3768882e-13, cumulative = -3.08797e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.011370104, Final residual = 3.4621706e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.005716732, Final residual = 1.0494288e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0092037431, Final residual = 2.5059755e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.089856829, Final residual = 0.0024040232, No Iterations 2
+time step continuity errors : sum local = 1.9542059e-07, global = -7.4720192e-09, cumulative = -3.0887172e-05
+GAMG:  Solving for p, Initial residual = 0.021177632, Final residual = 4.6024159e-07, No Iterations 8
+time step continuity errors : sum local = 3.6154933e-11, global = -7.3406371e-12, cumulative = -3.0887179e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00036367113, Final residual = 2.8954704e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00034034291, Final residual = 4.8109636e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00081638624, Final residual = 9.7414637e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.036840401, Final residual = 0.00094726319, No Iterations 1
+time step continuity errors : sum local = 7.8423963e-08, global = 1.321427e-10, cumulative = -3.0887047e-05
+GAMG:  Solving for p, Initial residual = 0.010241806, Final residual = 5.8910071e-07, No Iterations 6
+time step continuity errors : sum local = 4.8559861e-11, global = -9.0860862e-12, cumulative = -3.0887056e-05
+ExecutionTime = 98.41 s  ClockTime = 118 s
+
+preCICE []: Mapping "Force" for t=4e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Time window completed
+preCICE []: Mapping "Displacement" for t=4e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 1 (min: 1, max: 25), time-window 5, t 4e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.5538721 0.012040061 -0.0015265941)
+        Pressure : (1.5531626 0.012029789 -0.0015271911)
+        Viscous  : (0.00070950642 1.0272552e-05 5.9695886e-07)
+    Sum of moments
+        Total    : (-3.1325993e-05 9.9653202e-06 -0.047945396)
+        Pressure : (-3.1348464e-05 9.9737618e-06 -0.047921691)
+        Viscous  : (2.2470629e-08 -8.4416281e-09 -2.3704541e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070105824 max: 2.7867606
+Time = 5e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.0012262221, Final residual = 1.1448097e-05, No Iterations 25
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.0026154286, Final residual = 2.220906e-05, No Iterations 23
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.0042782801, Final residual = 4.103327e-05, No Iterations 18
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 2.5578228e-07, No Iterations 11
+time step continuity errors : sum local = 7.1909386e-13, global = -1.428166e-13, cumulative = -3.0887057e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.010874123, Final residual = 2.7226114e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0071948502, Final residual = 1.0337042e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0097111485, Final residual = 2.4519562e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.077864777, Final residual = 0.0010315314, No Iterations 3
+time step continuity errors : sum local = 8.6982151e-08, global = -3.3151446e-08, cumulative = -3.0920208e-05
+GAMG:  Solving for p, Initial residual = 0.032773006, Final residual = 1.9564024e-07, No Iterations 7
+time step continuity errors : sum local = 1.8778886e-11, global = -5.3300688e-12, cumulative = -3.0920213e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00044508115, Final residual = 3.1075255e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00033428122, Final residual = 7.4481486e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00078065248, Final residual = 1.4221197e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.033136238, Final residual = 0.00074352877, No Iterations 1
+time step continuity errors : sum local = 7.5007037e-08, global = 6.8410958e-10, cumulative = -3.0919529e-05
+GAMG:  Solving for p, Initial residual = 0.012311951, Final residual = 5.6464833e-07, No Iterations 5
+time step continuity errors : sum local = 5.6613822e-11, global = -1.6888748e-11, cumulative = -3.0919546e-05
+ExecutionTime = 101.01 s  ClockTime = 121 s
+
+preCICE []: Mapping "Force" for t=5e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=5e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 2 (min: 1, max: 25), time-window 5, t 4e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.5538721 0.012040061 -0.0015265941)
+        Pressure : (1.5531626 0.012029789 -0.0015271911)
+        Viscous  : (0.00070950642 1.0272552e-05 5.9695886e-07)
+    Sum of moments
+        Total    : (-3.1325993e-05 9.9653202e-06 -0.047945396)
+        Pressure : (-3.1348464e-05 9.9737618e-06 -0.047921691)
+        Viscous  : (2.2470629e-08 -8.4416281e-09 -2.3704541e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070105824 max: 2.7867606
+Time = 5e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.12238887, Final residual = 0.0011648998, No Iterations 19
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.26019196, Final residual = 0.0022140097, No Iterations 12
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.39815546, Final residual = 0.0032832302, No Iterations 11
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 3.2712011e-07, No Iterations 11
+time step continuity errors : sum local = 8.1734069e-14, global = -2.4569673e-14, cumulative = -3.0919546e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.010777274, Final residual = 2.524101e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0071644356, Final residual = 9.8979425e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0096077232, Final residual = 2.3462667e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.06792679, Final residual = 0.0023481844, No Iterations 1
+time step continuity errors : sum local = 1.9149725e-07, global = -1.1147492e-10, cumulative = -3.0919658e-05
+GAMG:  Solving for p, Initial residual = 0.014303495, Final residual = 7.5230111e-07, No Iterations 6
+time step continuity errors : sum local = 6.0544885e-11, global = -3.4959998e-11, cumulative = -3.0919693e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00036233747, Final residual = 3.492699e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00030600061, Final residual = 6.9035737e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0007154843, Final residual = 8.7967826e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.03781326, Final residual = 0.0010408454, No Iterations 1
+time step continuity errors : sum local = 8.4861498e-08, global = -3.015286e-11, cumulative = -3.0919723e-05
+GAMG:  Solving for p, Initial residual = 0.0089717055, Final residual = 7.22452e-07, No Iterations 6
+time step continuity errors : sum local = 5.8770282e-11, global = 1.2680708e-11, cumulative = -3.091971e-05
+ExecutionTime = 103.72 s  ClockTime = 125 s
+
+preCICE []: Mapping "Force" for t=5e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=5e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 3 (min: 1, max: 25), time-window 5, t 4e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.5538721 0.012040061 -0.0015265941)
+        Pressure : (1.5531626 0.012029789 -0.0015271911)
+        Viscous  : (0.00070950642 1.0272552e-05 5.9695886e-07)
+    Sum of moments
+        Total    : (-3.1325993e-05 9.9653202e-06 -0.047945396)
+        Pressure : (-3.1348464e-05 9.9737618e-06 -0.047921691)
+        Viscous  : (2.2470629e-08 -8.4416281e-09 -2.3704541e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070105824 max: 2.7867606
+Time = 5e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.1224022, Final residual = 0.0011781055, No Iterations 19
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.26000218, Final residual = 0.0022060247, No Iterations 12
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.39816334, Final residual = 0.0032346788, No Iterations 11
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 6.3497828e-07, No Iterations 10
+time step continuity errors : sum local = 1.5778188e-13, global = 3.8962682e-14, cumulative = -3.091971e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.01077725, Final residual = 2.524223e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0071643099, Final residual = 9.8977953e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00960773, Final residual = 2.346315e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.06792873, Final residual = 0.001991828, No Iterations 1
+time step continuity errors : sum local = 1.6243501e-07, global = -5.6203952e-10, cumulative = -3.0920272e-05
+GAMG:  Solving for p, Initial residual = 0.014085326, Final residual = 4.1066357e-07, No Iterations 6
+time step continuity errors : sum local = 3.3073818e-11, global = -6.5797333e-12, cumulative = -3.0920279e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00036112969, Final residual = 3.495049e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00030594333, Final residual = 6.8940294e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00071572945, Final residual = 8.7985567e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.037833907, Final residual = 0.0010238536, No Iterations 1
+time step continuity errors : sum local = 8.3474506e-08, global = -5.0117728e-11, cumulative = -3.0920329e-05
+GAMG:  Solving for p, Initial residual = 0.0089657641, Final residual = 7.1373998e-07, No Iterations 5
+time step continuity errors : sum local = 5.8064553e-11, global = 1.9424956e-12, cumulative = -3.0920327e-05
+ExecutionTime = 106.33 s  ClockTime = 127 s
+
+preCICE []: Mapping "Force" for t=5e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Time window completed
+preCICE []: Mapping "Displacement" for t=5e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 1 (min: 1, max: 25), time-window 6, t 5e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4454993 0.012639669 0.00044028385)
+        Pressure : (1.4448018 0.012628876 0.00044004075)
+        Viscous  : (0.00069754493 1.0792931e-05 2.4309748e-07)
+    Sum of moments
+        Total    : (2.3323549e-05 7.0177495e-05 -0.044412333)
+        Pressure : (2.3310966e-05 7.019076e-05 -0.044389007)
+        Viscous  : (1.2583512e-08 -1.3265276e-08 -2.3326397e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070119667 max: 2.7393078
+Time = 6e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.0010429606, Final residual = 9.1442546e-06, No Iterations 25
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.0020307425, Final residual = 1.8243748e-05, No Iterations 23
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.0028800484, Final residual = 2.6886669e-05, No Iterations 22
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 4.8764162e-07, No Iterations 11
+time step continuity errors : sum local = 1.3661573e-12, global = -5.963486e-13, cumulative = -3.0920327e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.010205028, Final residual = 1.9401732e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.007346201, Final residual = 9.4575509e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0097643761, Final residual = 2.1148008e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.075269509, Final residual = 0.0010486686, No Iterations 3
+time step continuity errors : sum local = 8.8158282e-08, global = -2.4956944e-08, cumulative = -3.0945284e-05
+GAMG:  Solving for p, Initial residual = 0.033329621, Final residual = 9.1359607e-07, No Iterations 7
+time step continuity errors : sum local = 8.8620803e-11, global = 2.4893946e-11, cumulative = -3.0945259e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00056528521, Final residual = 1.1968667e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0003670534, Final residual = 8.1190359e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00078078434, Final residual = 2.2486577e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.04724289, Final residual = 0.00077090818, No Iterations 2
+time step continuity errors : sum local = 7.8191567e-08, global = -1.1118577e-09, cumulative = -3.0946371e-05
+GAMG:  Solving for p, Initial residual = 0.016797523, Final residual = 5.9596379e-07, No Iterations 7
+time step continuity errors : sum local = 6.015871e-11, global = 1.2415054e-11, cumulative = -3.0946359e-05
+ExecutionTime = 108.96 s  ClockTime = 130 s
+
+preCICE []: Mapping "Force" for t=6.000000000000001e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=6.000000000000001e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 2 (min: 1, max: 25), time-window 6, t 5e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4454993 0.012639669 0.00044028385)
+        Pressure : (1.4448018 0.012628876 0.00044004075)
+        Viscous  : (0.00069754493 1.0792931e-05 2.4309748e-07)
+    Sum of moments
+        Total    : (2.3323549e-05 7.0177495e-05 -0.044412333)
+        Pressure : (2.3310966e-05 7.019076e-05 -0.044389007)
+        Viscous  : (1.2583512e-08 -1.3265276e-08 -2.3326397e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070119667 max: 2.7393078
+Time = 6e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.10396117, Final residual = 0.00094246249, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.1644425, Final residual = 0.0014757011, No Iterations 12
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.10280026, Final residual = 0.00075989173, No Iterations 12
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 5.8340526e-07, No Iterations 9
+time step continuity errors : sum local = 2.5419482e-13, global = 1.2269325e-13, cumulative = -3.0946359e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.010101722, Final residual = 1.7633013e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0073103812, Final residual = 8.9835924e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0096357323, Final residual = 2.003919e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.056566617, Final residual = 0.0016514446, No Iterations 1
+time step continuity errors : sum local = 1.3417778e-07, global = -1.2080749e-09, cumulative = -3.0947567e-05
+GAMG:  Solving for p, Initial residual = 0.01295398, Final residual = 6.8768443e-07, No Iterations 5
+time step continuity errors : sum local = 5.5634231e-11, global = -5.1467789e-12, cumulative = -3.0947572e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00053367983, Final residual = 1.5189647e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00034139098, Final residual = 7.7661824e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00075814517, Final residual = 1.5403468e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.058901087, Final residual = 0.0015185246, No Iterations 2
+time step continuity errors : sum local = 1.2247704e-07, global = -3.0665253e-09, cumulative = -3.0950638e-05
+GAMG:  Solving for p, Initial residual = 0.024556616, Final residual = 9.6040755e-07, No Iterations 6
+time step continuity errors : sum local = 7.77581e-11, global = -2.5111358e-11, cumulative = -3.0950664e-05
+ExecutionTime = 111.51 s  ClockTime = 133 s
+
+preCICE []: Mapping "Force" for t=6.000000000000001e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Time window completed
+preCICE []: Mapping "Displacement" for t=6.000000000000001e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 1 (min: 1, max: 25), time-window 7, t 6.000000000000001e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4934981 0.014900834 0.0043202896)
+        Pressure : (1.4928161 0.01488962 0.0043204408)
+        Viscous  : (0.00068197056 1.1213313e-05 -1.5111492e-07)
+    Sum of moments
+        Total    : (0.00011116251 0.00013842999 -0.045741182)
+        Pressure : (0.00011116175 0.00013845186 -0.045718382)
+        Viscous  : (7.6575963e-10 -2.1867007e-08 -2.2799849e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070114102 max: 2.6909109
+Time = 7e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.00087056944, Final residual = 8.2990312e-06, No Iterations 24
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.0013961774, Final residual = 1.2623424e-05, No Iterations 23
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.00092909887, Final residual = 7.1427331e-06, No Iterations 23
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 5.1756922e-07, No Iterations 11
+time step continuity errors : sum local = 1.5353216e-12, global = -6.5893553e-13, cumulative = -3.0950664e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.01005183, Final residual = 1.6379021e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0084960503, Final residual = 1.5624447e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010309847, Final residual = 2.1851879e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.095155341, Final residual = 0.0010983992, No Iterations 3
+time step continuity errors : sum local = 9.5188696e-08, global = -2.2183525e-08, cumulative = -3.0972848e-05
+GAMG:  Solving for p, Initial residual = 0.031027073, Final residual = 5.3764278e-07, No Iterations 7
+time step continuity errors : sum local = 5.2660663e-11, global = 9.6969475e-12, cumulative = -3.0972838e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00044947382, Final residual = 5.2733881e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00037041273, Final residual = 6.4035055e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00062342473, Final residual = 1.1901495e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.035394616, Final residual = 0.00092491936, No Iterations 1
+time step continuity errors : sum local = 9.5248176e-08, global = 7.117313e-10, cumulative = -3.0972126e-05
+GAMG:  Solving for p, Initial residual = 0.012436228, Final residual = 5.0281337e-07, No Iterations 5
+time step continuity errors : sum local = 5.141111e-11, global = -2.0726609e-11, cumulative = -3.0972147e-05
+ExecutionTime = 114.01 s  ClockTime = 136 s
+
+preCICE []: Mapping "Force" for t=7.000000000000001e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=7.000000000000001e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 2 (min: 1, max: 25), time-window 7, t 6.000000000000001e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4934981 0.014900834 0.0043202896)
+        Pressure : (1.4928161 0.01488962 0.0043204408)
+        Viscous  : (0.00068197056 1.1213313e-05 -1.5111492e-07)
+    Sum of moments
+        Total    : (0.00011116251 0.00013842999 -0.045741182)
+        Pressure : (0.00011116175 0.00013845186 -0.045718382)
+        Viscous  : (7.6575963e-10 -2.1867007e-08 -2.2799849e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070114102 max: 2.6909109
+Time = 7e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.091844334, Final residual = 0.00086415523, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.16520543, Final residual = 0.0016412302, No Iterations 9
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.16384476, Final residual = 0.0013798371, No Iterations 8
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 6.0316105e-07, No Iterations 10
+time step continuity errors : sum local = 2.9348182e-13, global = 1.3745725e-13, cumulative = -3.0972147e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0099657909, Final residual = 1.5146977e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0084616596, Final residual = 1.4960394e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010162282, Final residual = 2.0366072e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.069576369, Final residual = 0.0012269833, No Iterations 2
+time step continuity errors : sum local = 1.0281813e-07, global = 1.7025419e-09, cumulative = -3.0970444e-05
+GAMG:  Solving for p, Initial residual = 0.022030665, Final residual = 3.3010484e-07, No Iterations 7
+time step continuity errors : sum local = 2.7513486e-11, global = 7.5795774e-12, cumulative = -3.0970437e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0004537179, Final residual = 8.2260583e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00035186138, Final residual = 6.0298447e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0006331021, Final residual = 9.8417145e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.046527644, Final residual = 0.00083200051, No Iterations 2
+time step continuity errors : sum local = 6.7359114e-08, global = -1.2963979e-09, cumulative = -3.0971733e-05
+GAMG:  Solving for p, Initial residual = 0.015414967, Final residual = 6.2256151e-07, No Iterations 6
+time step continuity errors : sum local = 5.0404906e-11, global = -1.0812173e-11, cumulative = -3.0971744e-05
+ExecutionTime = 116.66 s  ClockTime = 139 s
+
+preCICE []: Mapping "Force" for t=7.000000000000001e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Time window completed
+preCICE []: Mapping "Displacement" for t=7.000000000000001e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 1 (min: 1, max: 25), time-window 8, t 7.000000000000001e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.3591554 0.015225572 0.0010315503)
+        Pressure : (1.3584863 0.015213844 0.0010318023)
+        Viscous  : (0.00066910162 1.1728162e-05 -2.5198308e-07)
+    Sum of moments
+        Total    : (4.8919567e-05 3.959078e-05 -0.041598697)
+        Pressure : (4.892329e-05 3.961462e-05 -0.041576335)
+        Viscous  : (-3.7236022e-09 -2.3840542e-08 -2.23618e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.07010531 max: 2.6531219
+Time = 8e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.00081855918, Final residual = 7.9505177e-06, No Iterations 24
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.001637795, Final residual = 1.633837e-05, No Iterations 25
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.0018523893, Final residual = 1.8202807e-05, No Iterations 21
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 5.2633532e-07, No Iterations 11
+time step continuity errors : sum local = 1.6717997e-12, global = -6.6578173e-13, cumulative = -3.0971745e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0094072553, Final residual = 1.2022486e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0075986485, Final residual = 1.7313611e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0098359861, Final residual = 2.2365747e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.083205482, Final residual = 0.0011552137, No Iterations 3
+time step continuity errors : sum local = 9.8781126e-08, global = -2.717202e-08, cumulative = -3.0998917e-05
+GAMG:  Solving for p, Initial residual = 0.035852558, Final residual = 3.7263815e-07, No Iterations 7
+time step continuity errors : sum local = 3.7041608e-11, global = -4.8191985e-12, cumulative = -3.0998922e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00040224221, Final residual = 3.7457676e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00029338661, Final residual = 7.7221468e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00054195269, Final residual = 1.602705e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.026611134, Final residual = 0.0008112076, No Iterations 1
+time step continuity errors : sum local = 8.5492505e-08, global = 8.7807721e-10, cumulative = -3.0998043e-05
+GAMG:  Solving for p, Initial residual = 0.010094429, Final residual = 3.899621e-07, No Iterations 6
+time step continuity errors : sum local = 4.0756593e-11, global = 1.4425954e-11, cumulative = -3.0998029e-05
+ExecutionTime = 119.35 s  ClockTime = 142 s
+
+preCICE []: Mapping "Force" for t=8e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=8e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 2 (min: 1, max: 25), time-window 8, t 7.000000000000001e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.3591554 0.015225572 0.0010315503)
+        Pressure : (1.3584863 0.015213844 0.0010318023)
+        Viscous  : (0.00066910162 1.1728162e-05 -2.5198308e-07)
+    Sum of moments
+        Total    : (4.8919567e-05 3.959078e-05 -0.041598697)
+        Pressure : (4.892329e-05 3.961462e-05 -0.041576335)
+        Viscous  : (-3.7236022e-09 -2.3840542e-08 -2.23618e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.07010531 max: 2.6531219
+Time = 8e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.078455974, Final residual = 0.00076637427, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.16598848, Final residual = 0.0016314571, No Iterations 11
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.25399618, Final residual = 0.0021784743, No Iterations 10
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 7.512718e-07, No Iterations 10
+time step continuity errors : sum local = 2.2150132e-13, global = 1.6016647e-13, cumulative = -3.0998029e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0093127903, Final residual = 1.1187734e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0075521549, Final residual = 1.6430313e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.009659009, Final residual = 2.0745095e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.05088423, Final residual = 0.0014446069, No Iterations 1
+time step continuity errors : sum local = 1.1931531e-07, global = 6.0747587e-10, cumulative = -3.0997421e-05
+GAMG:  Solving for p, Initial residual = 0.012014439, Final residual = 4.1109166e-07, No Iterations 5
+time step continuity errors : sum local = 3.4076291e-11, global = 1.3714338e-11, cumulative = -3.0997408e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00041015955, Final residual = 9.0886708e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00029352707, Final residual = 4.7687194e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00060030622, Final residual = 8.7209236e-09, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.046479466, Final residual = 0.0010495873, No Iterations 2
+time step continuity errors : sum local = 8.642612e-08, global = -1.9380186e-09, cumulative = -3.0999346e-05
+GAMG:  Solving for p, Initial residual = 0.018475712, Final residual = 6.4320995e-07, No Iterations 6
+time step continuity errors : sum local = 5.3028227e-11, global = -1.495007e-11, cumulative = -3.0999361e-05
+ExecutionTime = 122.12 s  ClockTime = 145 s
+
+preCICE []: Mapping "Force" for t=8e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Time window completed
+preCICE []: Mapping "Displacement" for t=8e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 1 (min: 1, max: 25), time-window 9, t 8e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4382594 0.014681295 0.0031187284)
+        Pressure : (1.4376026 0.014669017 0.0031191197)
+        Viscous  : (0.0006568425 1.22771e-05 -3.9127524e-07)
+    Sum of moments
+        Total    : (7.4398171e-05 0.00010188028 -0.044081087)
+        Pressure : (7.4405156e-05 0.00010190978 -0.044059123)
+        Viscous  : (-6.9844724e-09 -2.9493555e-08 -2.1963145e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070108536 max: 2.6283259
+Time = 9e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.00073622414, Final residual = 7.0200322e-06, No Iterations 24
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.0016757899, Final residual = 1.5724685e-05, No Iterations 24
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.0027530151, Final residual = 2.5998369e-05, No Iterations 23
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 4.0092164e-07, No Iterations 11
+time step continuity errors : sum local = 1.3002479e-12, global = -6.5123335e-13, cumulative = -3.0999361e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0095690965, Final residual = 1.2267563e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0082531422, Final residual = 1.522971e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010219075, Final residual = 2.4812495e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.080265986, Final residual = 0.00108607, No Iterations 3
+time step continuity errors : sum local = 9.5014548e-08, global = -2.7549602e-08, cumulative = -3.1026911e-05
+GAMG:  Solving for p, Initial residual = 0.033061064, Final residual = 8.7788394e-07, No Iterations 7
+time step continuity errors : sum local = 8.8033577e-11, global = -4.7664888e-11, cumulative = -3.1026959e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00036512307, Final residual = 4.2789969e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00027388554, Final residual = 1.2303358e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00053134915, Final residual = 1.3247744e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.026063898, Final residual = 0.0010267816, No Iterations 1
+time step continuity errors : sum local = 1.0924501e-07, global = 8.6516968e-10, cumulative = -3.1026093e-05
+GAMG:  Solving for p, Initial residual = 0.010441437, Final residual = 6.3946775e-07, No Iterations 6
+time step continuity errors : sum local = 6.7441348e-11, global = 2.7417223e-11, cumulative = -3.1026066e-05
+ExecutionTime = 124.7 s  ClockTime = 148 s
+
+preCICE []: Mapping "Force" for t=9e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=9e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 2 (min: 1, max: 25), time-window 9, t 8e-05 (max: 0.0001), Dt 1e-05, max-dt 1e-05
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4382594 0.014681295 0.0031187284)
+        Pressure : (1.4376026 0.014669017 0.0031191197)
+        Viscous  : (0.0006568425 1.22771e-05 -3.9127524e-07)
+    Sum of moments
+        Total    : (7.4398171e-05 0.00010188028 -0.044081087)
+        Pressure : (7.4405156e-05 0.00010190978 -0.044059123)
+        Viscous  : (-6.9844724e-09 -2.9493555e-08 -2.1963145e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.070108536 max: 2.6283259
+Time = 9e-05
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.064765755, Final residual = 0.00063800687, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.12865045, Final residual = 0.0010668207, No Iterations 13
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.15603384, Final residual = 0.0014140614, No Iterations 11
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 8.7012581e-07, No Iterations 9
+time step continuity errors : sum local = 2.9865852e-13, global = -5.1797824e-14, cumulative = -3.1026066e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0094866651, Final residual = 1.1476628e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0082143634, Final residual = 1.4482334e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.01006211, Final residual = 2.3269558e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.049603034, Final residual = 0.0017187165, No Iterations 1
+time step continuity errors : sum local = 1.4537634e-07, global = 7.565338e-10, cumulative = -3.102531e-05
+GAMG:  Solving for p, Initial residual = 0.012175715, Final residual = 2.5594997e-07, No Iterations 6
+time step continuity errors : sum local = 2.1777569e-11, global = 8.3724405e-12, cumulative = -3.1025301e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00036613629, Final residual = 6.786231e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00027307609, Final residual = 5.0789742e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00061011731, Final residual = 1.0610509e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.043589477, Final residual = 0.0017431446, No Iterations 1
+time step continuity errors : sum local = 1.4613869e-07, global = -2.9319929e-10, cumulative = -3.1025594e-05
+GAMG:  Solving for p, Initial residual = 0.012073658, Final residual = 2.6700283e-07, No Iterations 6
+time step continuity errors : sum local = 2.2287153e-11, global = -4.4119065e-12, cumulative = -3.1025599e-05
+ExecutionTime = 127.22 s  ClockTime = 151 s
+
+preCICE []: Mapping "Force" for t=9e-05 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Time window completed
+preCICE []: Mapping "Displacement" for t=9e-05 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 1 (min: 1, max: 25), time-window 10, t 9e-05 (max: 0.0001), Dt 1e-05, max-dt 9.999999999999999e-06
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4157947 0.015495609 -0.00039850526)
+        Pressure : (1.4151481 0.015482885 -0.00039811571)
+        Viscous  : (0.00064653493 1.2723818e-05 -3.8954796e-07)
+    Sum of moments
+        Total    : (5.9832593e-06 1.9298965e-06 -0.043859846)
+        Pressure : (5.9912078e-06 1.9588852e-06 -0.043838213)
+        Viscous  : (-7.948504e-09 -2.8988658e-08 -2.1632159e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.07012465 max: 2.6119346
+Time = 0.0001
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.00062115899, Final residual = 6.0848276e-06, No Iterations 24
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.001195121, Final residual = 1.0767642e-05, No Iterations 25
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.0023100512, Final residual = 1.9065501e-05, No Iterations 23
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 6.937775e-07, No Iterations 11
+time step continuity errors : sum local = 2.1909025e-12, global = -9.7250362e-13, cumulative = -3.10256e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.009337339, Final residual = 1.3651373e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0078936196, Final residual = 1.7644863e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.010134901, Final residual = 2.5940265e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.074437008, Final residual = 0.0010677437, No Iterations 3
+time step continuity errors : sum local = 9.3543498e-08, global = -2.6328457e-08, cumulative = -3.1051928e-05
+GAMG:  Solving for p, Initial residual = 0.032943445, Final residual = 3.7641106e-07, No Iterations 7
+time step continuity errors : sum local = 3.7939367e-11, global = 4.0416224e-12, cumulative = -3.1051924e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00037040979, Final residual = 4.9898085e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00027259293, Final residual = 9.5441431e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00058231952, Final residual = 1.3357278e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.029014513, Final residual = 0.0011262167, No Iterations 1
+time step continuity errors : sum local = 1.2027461e-07, global = 9.3055473e-10, cumulative = -3.1050994e-05
+GAMG:  Solving for p, Initial residual = 0.010867636, Final residual = 7.6895379e-07, No Iterations 6
+time step continuity errors : sum local = 8.136609e-11, global = 4.0819671e-11, cumulative = -3.1050953e-05
+ExecutionTime = 129.91 s  ClockTime = 154 s
+
+preCICE []: Mapping "Force" for t=0.0001 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Mapping "Displacement" for t=0.0001 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: it 2 (min: 1, max: 25), time-window 10, t 9e-05 (max: 0.0001), Dt 1e-05, max-dt 9.999999999999999e-06
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4157947 0.015495609 -0.00039850526)
+        Pressure : (1.4151481 0.015482885 -0.00039811571)
+        Viscous  : (0.00064653493 1.2723818e-05 -3.8954796e-07)
+    Sum of moments
+        Total    : (5.9832593e-06 1.9298965e-06 -0.043859846)
+        Pressure : (5.9912078e-06 1.9588852e-06 -0.043838213)
+        Viscous  : (-7.948504e-09 -2.8988658e-08 -2.1632159e-05)
+    writing force and moment files.
+
+Courant Number mean: 0.07012465 max: 2.6119346
+Time = 0.0001
+
+PIMPLE: iteration 1
+DICPCG:  Solving for cellDisplacementx, Initial residual = 0.053410441, Final residual = 0.00051497809, No Iterations 20
+DICPCG:  Solving for cellDisplacementy, Initial residual = 0.10948723, Final residual = 0.00107317, No Iterations 14
+DICPCG:  Solving for cellDisplacementz, Initial residual = 0.15845854, Final residual = 0.0013079923, No Iterations 8
+GAMG:  Solving for pcorr, Initial residual = 1, Final residual = 4.0276546e-07, No Iterations 9
+time step continuity errors : sum local = 1.936715e-13, global = -6.0316868e-14, cumulative = -3.1050953e-05
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.0092623813, Final residual = 1.2816559e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.0078590734, Final residual = 1.7096668e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.0099870833, Final residual = 2.4513539e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.044377556, Final residual = 0.0011735563, No Iterations 1
+time step continuity errors : sum local = 9.9460676e-08, global = 5.0188462e-10, cumulative = -3.1050451e-05
+GAMG:  Solving for p, Initial residual = 0.010786732, Final residual = 7.7291696e-07, No Iterations 5
+time step continuity errors : sum local = 6.6022462e-11, global = 2.5561999e-12, cumulative = -3.1050448e-05
+PIMPLE: iteration 2
+DILUPBiCGStab:  Solving for Ux, Initial residual = 0.00038979957, Final residual = 1.0046741e-08, No Iterations 1
+DILUPBiCGStab:  Solving for Uy, Initial residual = 0.00028951062, Final residual = 5.5740926e-09, No Iterations 1
+DILUPBiCGStab:  Solving for Uz, Initial residual = 0.00067538651, Final residual = 1.0894789e-08, No Iterations 1
+GAMG:  Solving for p, Initial residual = 0.051391407, Final residual = 0.0008554562, No Iterations 2
+time step continuity errors : sum local = 7.2306564e-08, global = -1.3591586e-09, cumulative = -3.1051808e-05
+GAMG:  Solving for p, Initial residual = 0.016553343, Final residual = 5.2796588e-07, No Iterations 6
+time step continuity errors : sum local = 4.4505124e-11, global = -1.2490858e-11, cumulative = -3.105182e-05
+ExecutionTime = 132.55 s  ClockTime = 157 s
+
+preCICE []: Mapping "Force" for t=0.0001 from "Fluid-Mesh-Faces" to "Solid-Mesh-Nodes"
+preCICE []: Time window completed
+preCICE []: Mapping "Displacement" for t=0.0001 from "Solid-Mesh-Nodes" to "Fluid-Mesh-Faces"
+preCICE []: Reached end at: final time-window: 10, final time: 0.0001
+---[preciceAdapter] The coupling completed.
+preCICE []: Close communication channels
+---[preciceAdapter] The simulation was ended by preCICE. Calling the end() methods of any functionObject explicitly.
+---[preciceAdapter] Great that you are using the OpenFOAM-preCICE adapter! Next to the preCICE library and any other components, please also cite this adapter. Find how on https://precice.org/adapter-openfoam-overview.html.
+forces bladeForces write:
+    Sum of forces
+        Total    : (1.4656432 0.014597764 0.0022097505)
+        Pressure : (1.4650076 0.014584604 0.0022102949)
+        Viscous  : (0.00063563695 1.3160546e-05 -5.444098e-07)
+    Sum of moments
+        Total    : (5.6477959e-05 5.5722366e-05 -0.045377701)
+        Pressure : (5.6489156e-05 5.575635e-05 -0.045356398)
+        Viscous  : (-1.1197078e-08 -3.3984012e-08 -2.1303345e-05)
+    writing force and moment files.
+
+End
+
+I/O    : uncollated
