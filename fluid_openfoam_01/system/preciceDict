@@ -1,0 +1,59 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Website:  https://www.openfoam.com
+    \\  /    A nd           | Version:  v2606
+     \\/     M anipulation  |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      preciceDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+preciceConfig "../precice-config.xml";
+
+participant Fluid;
+
+modules (FSI);
+
+interfaces
+{
+    bladeInterface
+    {
+        mesh        Fluid-Mesh-Faces;
+        patches     (blade);
+        locations   faceCenters;
+
+        readData
+        (
+            Displacement
+        );
+
+        writeData
+        (
+            Force
+        );
+    }
+};
+
+FSI
+{
+    rho 1.204;
+
+    pointDisplacement
+    {
+        name        pointDisplacement;
+        mappingType nearest-neighbor;
+    }
+
+    force
+    {
+        name        Force;
+    }
+}
+
+// ************************************************************************* //

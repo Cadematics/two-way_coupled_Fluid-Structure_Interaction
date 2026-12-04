@@ -1,0 +1,45 @@
+# preCICE runtime & coupling directories
+precice-run/
+precice-profiling/
+*.precice-profile
+
+# OpenFOAM time directories (keep 0/ and constant/ and system/)
+fluid_openfoam/[1-9]*/
+fluid_openfoam/0.[0-9]*/
+fluid_openfoam/[1-9]*e[+-][0-9]*/
+fluid_openfoam/0.[0-9]*e[+-][0-9]*/
+fluid_openfoam/processor*/
+fluid_openfoam/postProcessing/
+fluid_openfoam/dynamicCode/
+fluid_openfoam/log.*
+fluid_openfoam/*.foam
+
+# CalculiX generated mesh includes, solver outputs & logs
+solid_calculix/_nodes.inc
+solid_calculix/_elems.inc
+solid_calculix/_nroot.inc
+solid_calculix/_ntip.inc
+solid_calculix/_wet.inc
+solid_calculix/_nwet.inc
+solid_calculix/*.frd
+solid_calculix/*.dat
+solid_calculix/*.sta
+solid_calculix/*.cvg
+solid_calculix/*.eig
+solid_calculix/*.12d
+solid_calculix/*.out
+solid_calculix/*.ps
+solid_calculix/log.*
+
+# Python & general artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+*.swp
+*.swo
+*~
+.DS_Store

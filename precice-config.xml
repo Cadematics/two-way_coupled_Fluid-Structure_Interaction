@@ -37,7 +37,7 @@
 
   <coupling-scheme:serial-implicit>
     <participants first="Fluid" second="Solid"/>
-    <max-time value="0.0001"/>
+    <max-time value="0.0005"/>
     <time-window-size value="1e-5"/>
     <max-iterations value="25"/>
     <exchange data="Force" mesh="Solid-Mesh-Nodes" from="Fluid" to="Solid"/>
